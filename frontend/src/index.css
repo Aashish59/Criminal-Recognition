@@ -1,0 +1,23 @@
+@import "tailwindcss";
+@import "@fontsource/orbitron/500.css";
+@import "@fontsource/orbitron/700.css";
+@import "@fontsource/jetbrains-mono/400.css";
+@import "@fontsource/jetbrains-mono/700.css";
+
+:root {
+  --void: #04070d;
+  --cyber: #00f0ff;
+  --warn: #ffb800;
+  --alert: #ff2a5f;
+  --clear: #00ff88;
+  --dim: #7fa3b3;
+  --text: #d9f7fb;
+  --font-title: "Orbitron", sans-serif;
+  --font-body: "JetBrains Mono", monospace;
+}
+
+body {
+  background: var(--void);
+  color: var(--text);
+  font-family: var(--font-body);
+}

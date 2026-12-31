@@ -14,7 +14,7 @@ def compare(photo_a, photo_b):
   )
   print(photo_a, "vs", photo_b)
   print("Distance:", round(result["distance"], 3))
-  print("Threshold:", result("threshold"))
+  print("Threshold:", result["threshold"])
 
   if result["verified"]:
       print("Possible Match")

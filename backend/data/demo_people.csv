@@ -1,0 +1,51 @@
+name,details,image_path
+Alex Demo,FICTIONAL case DEMO-001: online shop fraud (under review),data/reference/demo_001.jpg
+Avery Demo,FICTIONAL case DEMO-002: phone theft (under review),data/reference/demo_002.jpg
+Bailey Demo,FICTIONAL case DEMO-003: online shop fraud (under review),data/reference/demo_003.jpg
+Blake Demo,FICTIONAL case DEMO-004: fake invoice scam (open),data/reference/demo_004.jpg
+Cameron Demo,FICTIONAL case DEMO-005: fake invoice scam (open),data/reference/demo_005.jpg
+Casey Demo,FICTIONAL case DEMO-006: phone theft (under review),data/reference/demo_006.jpg
+Charlie Demo,FICTIONAL case DEMO-007: warehouse break-in (under review),data/reference/demo_007.jpg
+Corey Demo,FICTIONAL case DEMO-008: online shop fraud (closed),data/reference/demo_008.jpg
+Dakota Demo,FICTIONAL case DEMO-009: counterfeit concert tickets (under review),data/reference/demo_009.jpg
+Devon Demo,FICTIONAL case DEMO-010: phone theft (open),data/reference/demo_010.jpg
+Drew Demo,FICTIONAL case DEMO-011: museum ticket forgery (closed),data/reference/demo_011.jpg
+Eden Demo,FICTIONAL case DEMO-012: jewellery theft (open),data/reference/demo_012.jpg
+Elliot Demo,FICTIONAL case DEMO-013: online shop fraud (open),data/reference/demo_013.jpg
+Ellis Demo,FICTIONAL case DEMO-014: counterfeit concert tickets (under review),data/reference/demo_014.jpg
+Emerson Demo,FICTIONAL case DEMO-015: art theft (closed),data/reference/demo_015.jpg
+Finley Demo,FICTIONAL case DEMO-016: museum ticket forgery (closed),data/reference/demo_016.jpg
+Frankie Demo,FICTIONAL case DEMO-017: phone theft (under review),data/reference/demo_017.jpg
+Gray Demo,FICTIONAL case DEMO-018: online shop fraud (closed),data/reference/demo_018.jpg
+Harley Demo,FICTIONAL case DEMO-019: online shop fraud (closed),data/reference/demo_019.jpg
+Harper Demo,FICTIONAL case DEMO-020: counterfeit concert tickets (closed),data/reference/demo_020.jpg
+Hayden Demo,FICTIONAL case DEMO-021: counterfeit concert tickets (open),data/reference/demo_021.jpg
+Jamie Demo,FICTIONAL case DEMO-022: museum ticket forgery (under review),data/reference/demo_022.jpg
+Jesse Demo,FICTIONAL case DEMO-023: counterfeit concert tickets (closed),data/reference/demo_023.jpg
+Jordan Demo,FICTIONAL case DEMO-024: museum ticket forgery (open),data/reference/demo_024.jpg
+Jules Demo,FICTIONAL case DEMO-025: library book smuggling (closed),data/reference/demo_025.jpg
+Kai Demo,FICTIONAL case DEMO-026: phone theft (closed),data/reference/demo_026.jpg
+Kendall Demo,FICTIONAL case DEMO-027: counterfeit concert tickets (under review),data/reference/demo_027.jpg
+Lane Demo,FICTIONAL case DEMO-028: jewellery theft (closed),data/reference/demo_028.jpg
+Lennon Demo,FICTIONAL case DEMO-029: online shop fraud (open),data/reference/demo_029.jpg
+Logan Demo,FICTIONAL case DEMO-030: counterfeit concert tickets (under review),data/reference/demo_030.jpg
+Marlowe Demo,FICTIONAL case DEMO-031: bicycle theft (closed),data/reference/demo_031.jpg
+Micah Demo,FICTIONAL case DEMO-032: museum ticket forgery (under review),data/reference/demo_032.jpg
+Morgan Demo,FICTIONAL case DEMO-033: art theft (open),data/reference/demo_033.jpg
+Noel Demo,FICTIONAL case DEMO-034: library book smuggling (open),data/reference/demo_034.jpg
+Oakley Demo,FICTIONAL case DEMO-035: fake invoice scam (under review),data/reference/demo_035.jpg
+Parker Demo,FICTIONAL case DEMO-036: jewellery theft (under review),data/reference/demo_036.jpg
+Peyton Demo,FICTIONAL case DEMO-037: museum ticket forgery (open),data/reference/demo_037.jpg
+Quinn Demo,FICTIONAL case DEMO-038: counterfeit concert tickets (under review),data/reference/demo_038.jpg
+Reese Demo,FICTIONAL case DEMO-039: warehouse break-in (under review),data/reference/demo_039.jpg
+Remy Demo,FICTIONAL case DEMO-040: bicycle theft (under review),data/reference/demo_040.jpg
+Riley Demo,FICTIONAL case DEMO-041: warehouse break-in (under review),data/reference/demo_041.jpg
+River Demo,FICTIONAL case DEMO-042: jewellery theft (under review),data/reference/demo_042.jpg
+Robin Demo,FICTIONAL case DEMO-043: jewellery theft (open),data/reference/demo_043.jpg
+Rowan Demo,FICTIONAL case DEMO-044: bicycle theft (open),data/reference/demo_044.jpg
+Sage Demo,FICTIONAL case DEMO-045: bicycle theft (open),data/reference/demo_045.jpg
+Sam Demo,FICTIONAL case DEMO-046: fake invoice scam (closed),data/reference/demo_046.jpg
+Skyler Demo,FICTIONAL case DEMO-047: fake invoice scam (open),data/reference/demo_047.jpg
+Taylor Demo,FICTIONAL case DEMO-048: counterfeit concert tickets (closed),data/reference/demo_048.jpg
+Toby Demo,FICTIONAL case DEMO-049: bicycle theft (under review),data/reference/demo_049.jpg
+Wren Demo,FICTIONAL case DEMO-050: library book smuggling (open),data/reference/demo_050.jpg
