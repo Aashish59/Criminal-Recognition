@@ -1,0 +1,431 @@
+/* ---------- Background: hexagon mesh and a slow radar sweep ---------- */
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='97'%3E%3Cpath d='M28 1 55 16.5v32L28 64 1 48.5v-32zM28 64v33' fill='none' stroke='%2300f0ff' stroke-opacity='.09'/%3E%3C/svg%3E");
+}
+
+.backdrop::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 150vmax;
+  height: 150vmax;
+  margin: -75vmax 0 0 -75vmax;
+  border-radius: 50%;
+  background: conic-gradient(transparent 0 82%, rgb(0 240 255 / 13%) 100%);
+  animation: radar 14s linear infinite;
+}
+
+/* ---------- Page layout ---------- */
+.banner {
+  padding: 6px 16px;
+  background: var(--warn);
+  color: var(--void);
+  font-size: 0.875rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.page {
+  max-width: 1152px;
+  margin: 0 auto;
+  padding: 32px 16px;
+}
+
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 16px 32px;
+  margin-bottom: 32px;
+}
+
+.title {
+  color: white;
+  font-family: var(--font-title);
+  font-size: clamp(1.8rem, 5vw, 2.25rem);
+  font-weight: 700;
+}
+
+.title span,
+.clock {
+  color: var(--cyber);
+}
+
+.telemetry {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 24px;
+  color: var(--dim);
+  font-size: 0.875rem;
+}
+
+.panels {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: start;
+  gap: 24px;
+}
+
+.panel-title {
+  margin-bottom: 12px;
+  color: var(--cyber);
+  font-family: var(--font-title);
+  font-size: 1.125rem;
+}
+
+/* ---------- Panel with two cut corners ---------- */
+.dossier {
+  --edge: rgb(0 240 255 / 45%);
+  min-height: 420px;
+  padding: 32px;
+  clip-path: polygon(22px 0, 100% 0, 100% calc(100% - 22px), calc(100% - 22px) 100%, 0 100%, 0 22px);
+  border: 1px solid var(--edge);
+  background:
+    linear-gradient(135deg, var(--edge) 16.5px, transparent 17px),
+    linear-gradient(315deg, var(--edge) 16.5px, transparent 17px),
+    rgb(7 19 29 / 72%);
+  backdrop-filter: blur(8px);
+}
+
+/* ---------- Scanner frame ---------- */
+.scanner {
+  --c: linear-gradient(var(--cyber), var(--cyber));
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 420px;
+  padding: 12px;
+  overflow: hidden;
+  color: var(--dim);
+  cursor: pointer;
+  background:
+    var(--c) left top / 40px 3px, var(--c) left top / 3px 40px,
+    var(--c) right top / 40px 3px, var(--c) right top / 3px 40px,
+    var(--c) left bottom / 40px 3px, var(--c) left bottom / 3px 40px,
+    var(--c) right bottom / 40px 3px, var(--c) right bottom / 3px 40px,
+    rgb(0 240 255 / 4%);
+  background-repeat: no-repeat;
+  filter: drop-shadow(0 0 5px rgb(0 240 255 / 45%));
+}
+
+.scanner:focus-within {
+  outline: 2px solid var(--cyber);
+  outline-offset: 4px;
+}
+
+.scanner input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.scanner img {
+  width: 100%;
+  height: 396px;
+  object-fit: contain;
+}
+
+.scan-info {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 12px;
+  color: var(--dim);
+  font-size: 0.875rem;
+  overflow-wrap: anywhere;
+}
+
+.laser {
+  position: absolute;
+  inset: 0 12px auto;
+  height: 100%;
+  pointer-events: none;
+  animation: laser 3.4s ease-in-out infinite alternate;
+}
+
+.laser::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 80px;
+  border-bottom: 2px solid var(--cyber);
+  background: linear-gradient(transparent, rgb(0 240 255 / 28%));
+}
+
+.laser.fast {
+  animation-duration: 0.9s;
+}
+
+.reticle {
+  position: absolute;
+  inset: 0;
+  height: 82%;
+  margin: auto;
+  color: var(--cyber);
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+.reticle-ring {
+  transform-origin: center;
+  animation: radar 24s linear infinite;
+}
+
+/* ---------- Trigger button ---------- */
+.trigger {
+  width: 100%;
+  padding: 16px;
+  font-family: var(--font-title);
+  font-weight: 700;
+  cursor: pointer;
+  outline: none;
+  clip-path: polygon(16px 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%, 0 16px);
+  background: var(--cyber);
+  color: var(--void);
+  transition: background 0.2s, letter-spacing 0.2s;
+}
+
+.trigger-glow {
+  margin-top: 16px;
+  transition: filter 0.2s;
+}
+
+.trigger-glow:has(.trigger:hover:enabled),
+.trigger-glow:has(.trigger:focus-visible) {
+  filter: drop-shadow(0 0 14px rgb(0 240 255 / 75%));
+}
+
+.trigger:hover:enabled,
+.trigger:focus-visible {
+  background: #b8fbff;
+  letter-spacing: 0.12em;
+}
+
+.trigger:disabled {
+  background: #12303d;
+  color: var(--dim);
+  cursor: not-allowed;
+}
+
+/* ---------- Result panel ---------- */
+.waiting {
+  color: var(--dim);
+}
+
+.result>*+* {
+  margin-top: 24px;
+}
+
+.verdict {
+  --tone: var(--clear);
+  padding: 16px;
+  border-left: 4px solid var(--tone);
+  background: color-mix(in srgb, var(--tone) 13%, transparent);
+  font-size: 0.875rem;
+}
+
+.verdict.match {
+  --tone: var(--warn);
+}
+
+.verdict.failed {
+  --tone: var(--alert);
+}
+
+.verdict strong {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--tone);
+  font-family: var(--font-title);
+  font-size: 1.5rem;
+}
+
+.facts dt {
+  color: var(--dim);
+  font-size: 0.875rem;
+}
+
+.facts dd+dt {
+  margin-top: 16px;
+}
+
+.facts .person-name {
+  color: white;
+  font-family: var(--font-title);
+  font-size: 1.25rem;
+}
+
+/* ---------- Similarity gauge ---------- */
+.gauge {
+  --tone: var(--clear);
+  color: var(--dim);
+  font-size: 0.875rem;
+}
+
+.gauge.match {
+  --tone: var(--warn);
+}
+
+.gauge-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 0 16px;
+}
+
+.gauge-score {
+  color: var(--tone);
+  font-family: var(--font-title);
+  font-size: 1.875rem;
+}
+
+.gauge-track {
+  position: relative;
+  height: 16px;
+  margin: 8px 0;
+  background: rgb(255 255 255 / 10%);
+}
+
+.gauge-fill {
+  height: 100%;
+  background: var(--tone);
+  transform-origin: left;
+  animation: fill 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.gauge-cutoff {
+  position: absolute;
+  top: -4px;
+  bottom: -4px;
+  width: 2px;
+  background: white;
+}
+
+/* ---------- Side-by-side photos ---------- */
+.compare {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.compare-frame {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  border: 1px solid rgb(0 240 255 / 40%);
+  background: var(--void);
+  color: var(--dim);
+  font-size: 0.875rem;
+}
+
+.compare-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.compare figcaption {
+  margin-top: 8px;
+  color: var(--cyber);
+  font-size: 0.875rem;
+}
+
+.file-name {
+  display: block;
+  color: var(--dim);
+  font-size: 0.875rem;
+  overflow-wrap: anywhere;
+}
+
+/* ---------- Small effects ---------- */
+.dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 8px;
+  border-radius: 50%;
+  background: var(--alert);
+}
+
+.dot.online {
+  background: var(--clear);
+}
+
+.blink {
+  animation: blink 1.6s steps(2, jump-none) infinite;
+}
+
+.reveal {
+  animation: reveal 0.5s ease-out;
+}
+
+@keyframes radar {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes laser {
+  from {
+    transform: translateY(-86%);
+  }
+
+  to {
+    transform: translateY(-2%);
+  }
+}
+
+@keyframes blink {
+  from {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0.25;
+  }
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+@keyframes fill {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@media (max-width: 900px) {
+  .panels {
+    grid-template-columns: 1fr;
+  }
+
+  .dossier {
+    padding: 24px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .laser {
+    transform: translateY(-45%);
+  }
+}
